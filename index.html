@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestão CeSOL - Overview Técnico</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #667eea;
+            --secondary: #764ba2;
+            --dark: #1a202c;
+            --light: #f7fafc;
+            --gray: #718096;
+            --success: #48bb78;
+            --accent: #ed64a6;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        /* Hero Section */
+.hero {
+    min-height: 100vh;
+    background: #f3f4f6; /* cinza claro ou outro tom neutro */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #1a202c; /* ✅ cor escura para contraste */
+    position: relative;
+    overflow: hidden;
+}
+
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            padding: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .hero .subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        .hero .badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            margin: 0.5rem;
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+            transition: transform 0.3s;
+        }
+
+        nav.hidden {
+            transform: translateY(-100%);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            padding: 1rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: var(--dark);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            margin: 0 0.5rem;
+            border-radius: 5px;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Sections */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        section:nth-child(even) {
+            background: var(--light);
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+            text-align: center;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--gray);
+            font-size: 1.1rem;
+            margin-bottom: 3rem;
+        }
+
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.07);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+            border-color: var(--primary);
+        }
+
+        .card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .card li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: var(--gray);
+        }
+
+        .card li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        /* Tech Stack */
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .tech-badge {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+            transition: all 0.3s;
+        }
+
+        .tech-badge:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Architecture Diagram */
+        .architecture {
+            margin-top: 3rem;
+        }
+
+        .layer {
+            background: white;
+            padding: 2rem;
+            margin: 1.5rem 0;
+            border-radius: 12px;
+            border-left: 5px solid var(--primary);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .layer h4 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        /* API Endpoints */
+        .api-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            margin: 2rem 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .endpoint {
+            background: var(--light);
+            padding: 1rem;
+            margin: 0.8rem 0;
+            border-radius: 8px;
+            border-left: 4px solid var(--success);
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+        }
+
+        .endpoint .method {
+            display: inline-block;
+            background: var(--success);
+            color: white;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            margin-right: 0.5rem;
+            font-weight: bold;
+            font-size: 0.85rem;
+        }
+
+        .endpoint .method.post { background: #4299e1; }
+        .endpoint .method.put { background: #ed8936; }
+        .endpoint .method.delete { background: #f56565; }
+
+        /* Stats */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .stat-card .number {
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card .label {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        /* Features List */
+        .features-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .feature-item {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            border: 2px solid var(--light);
+            transition: all 0.3s;
+        }
+
+        .feature-item:hover {
+            border-color: var(--primary);
+            transform: translateX(5px);
+        }
+
+        .feature-item h4 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Code Block */
+        .code-block {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 1.5rem;
+            border-radius: 10px;
+            overflow-x: auto;
+            margin: 1.5rem 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 3rem 2rem;
+        }
+
+        footer p {
+            opacity: 0.8;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero .subtitle {
+                font-size: 1.2rem;
+            }
+
+            section {
+                padding: 3rem 1rem;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        /* Scroll Indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            40% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+            60% {
+                transform: translateX(-50%) translateY(-5px);
+            }
+        }
+
+        .scroll-indicator svg {
+            width: 30px;
+            height: 30px;
+            fill: white;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <ul>
+            <li><a href="#overview">Overview</a></li>
+            <li><a href="#stack">Stack</a></li>
+            <li><a href="#arquitetura">Arquitetura</a></li>
+            <li><a href="#funcionalidades">Funcionalidades</a></li>
+            <li><a href="#api">API</a></li>
+            <li><a href="#modelos">Modelos</a></li>
+            <li><a href="#equipe">Equipe</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>🏢 Sistema CeSOL Digital</h1>
+            <p class="subtitle">Plataforma completa para gestão de Centros de Economia Solidária</p>
+            <div>
+                <span class="badge">React 19 + Django 5.2</span>
+                <span class="badge">PostgreSQL</span>
+                <span class="badge">REST API</span>
+                <span class="badge">Residência em Software 36 - CEPEDI</span>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <svg viewBox="0 0 24 24">
+                <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Overview -->
+    <section id="overview">
+        <h2>📊 Visão Geral do Projeto</h2>
+        <p class="section-subtitle">Sistema web de gestão para empreendimentos da economia solidária na Bahia/SETRE</p>
+        
+        <div class="stats">
+            <div class="stat-card">
+                <div class="number">40+</div>
+                <div class="label">Endpoints REST</div>
+            </div>
+            <div class="stat-card">
+                <div class="number">50+</div>
+                <div class="label">Componentes React</div>
+            </div>
+            <div class="stat-card">
+                <div class="number">10+</div>
+                <div class="label">Modelos de Dados</div>
+            </div>
+            <div class="stat-card">
+                <div class="number">100%</div>
+                <div class="label">Open Source</div>
+            </div>
+        </div>
+
+        <div class="cards-grid">
+            <div class="card">
+                <h3>🎯 Objetivos</h3>
+                <ul>
+                    <li>Centralizar gestão de CeSOLs</li>
+                    <li>Facilitar cadastro de empreendimentos</li>
+                    <li>Gerar relatórios e análises</li>
+                    <li>Promover transparência</li>
+                    <li>Integração com plataformas governamentais</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>👥 Público-Alvo</h3>
+                <ul>
+                    <li>Administradores do sistema</li>
+                    <li>Coordenadores de CeSOLs</li>
+                    <li>Operadores técnicos</li>
+                    <li>Empreendimentos solidários</li>
+                    <li>Beneficiários</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>🔐 Segurança</h3>
+                <ul>
+                    <li>Autenticação JWT</li>
+                    <li>Refresh token automático</li>
+                    <li>Permissões por grupo</li>
+                    <li>Rotas protegidas</li>
+                    <li>Validação de dados</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stack Tecnológica -->
+    <section id="stack">
+        <h2>⚙️ Stack Tecnológica</h2>
+        <p class="section-subtitle">Tecnologias modernas e escaláveis</p>
+
+        <div class="architecture">
+            <div class="layer">
+                <h4>Frontend - Interface do Usuário</h4>
+                <div class="tech-stack">
+                    <span class="tech-badge">React 19.0</span>
+                    <span class="tech-badge">React Router DOM 7.8</span>
+                    <span class="tech-badge">Axios 1.10</span>
+                    <span class="tech-badge">Lucide Icons</span>
+                    <span class="tech-badge">Recharts 3.2</span>
+                    <span class="tech-badge">React Hook Form</span>
+                    <span class="tech-badge">Swiper 12.0</span>
+                </div>
+            </div>
+
+            <div class="layer">
+                <h4>Backend - Servidor e API</h4>
+                <div class="tech-stack">
+                    <span class="tech-badge">Python 3.11</span>
+                    <span class="tech-badge">Django 5.2</span>
+                    <span class="tech-badge">Django REST Framework</span>
+                    <span class="tech-badge">Simple JWT</span>
+                    <span class="tech-badge">drf-yasg (Swagger)</span>
+                    <span class="tech-badge">django-cors-headers</span>
+                </div>
+            </div>
+
+            <div class="layer">
+                <h4>Banco de Dados</h4>
+                <div class="tech-stack">
+                    <span class="tech-badge">PostgreSQL</span>
+                    <span class="tech-badge">Dexie (IndexedDB)</span>
+                    <span class="tech-badge">LocalStorage</span>
+                </div>
+            </div>
+
+            <div class="layer">
+                <h4>Testes e Qualidade</h4>
+                <div class="tech-stack">
+                    <span class="tech-badge">Cypress 14.4</span>
+                    <span class="tech-badge">React Testing Library</span>
+                    <span class="tech-badge">Jest</span>
+                </div>
+            </div>
+
+            <div class="layer">
+                <h4>DevOps e Ferramentas</h4>
+                <div class="tech-stack">
+                    <span class="tech-badge">Git & GitHub</span>
+                    <span class="tech-badge">Python Decouple</span>
+                    <span class="tech-badge">ReportLab (PDF)</span>
+                    <span class="tech-badge">Pandas (Excel)</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Arquitetura -->
+    <section id="arquitetura">
+        <h2>🏗️ Arquitetura do Sistema</h2>
+        <p class="section-subtitle">Estrutura organizada em camadas</p>
+
+        <div class="cards-grid">
+            <div class="card">
+                <h3>📱 Camada de Apresentação</h3>
+                <ul>
+                    <li>React SPA (Single Page App)</li>
+                    <li>Componentes reutilizáveis</li>
+                    <li>Context API para estado global</li>
+                    <li>Rotas dinâmicas</li>
+                    <li>Design responsivo</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>🔌 Camada de API</h3>
+                <ul>
+                    <li>RESTful API com DRF</li>
+                    <li>Versionamento de endpoints</li>
+                    <li>Serialização de dados</li>
+                    <li>Filtros e paginação</li>
+                    <li>Documentação Swagger</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>💼 Camada de Negócios</h3>
+                <ul>
+                    <li>ViewSets customizados</li>
+                    <li>Permissões por grupo</li>
+                    <li>Validações complexas</li>
+                    <li>Serviços de negócio</li>
+                    <li>Logs de auditoria</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>💾 Camada de Dados</h3>
+                <ul>
+                    <li>Models Django ORM</li>
+                    <li>Relacionamentos complexos</li>
+                    <li>Migrações versionadas</li>
+                    <li>Queries otimizadas</li>
+                    <li>Backup e restore</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="code-block">
+# Fluxo de uma requisição típica:
+1. Frontend (React) → Axios HTTP Request
+2. Django Middleware → CORS + Auth
+3. URL Router → View Mapping
+4. Permission Classes → Autorização
+5. ViewSet → Serializer → Validation
+6. Model → Database Query (PostgreSQL)
+7. Response → JSON Serialization
+8. Frontend → State Update → UI Render
+        </div>
+    </section>
+
+    <!-- Funcionalidades -->
+    <section id="funcionalidades">
+        <h2>✨ Funcionalidades Principais</h2>
+        <p class="section-subtitle">Módulos completos e integrados</p>
+
+        <div class="features-list">
+            <div class="feature-item">
+                <h4>👥 Gestão de Usuários</h4>
+                <p>CRUD completo, autenticação JWT, recuperação de senha, grupos e permissões</p>
+            </div>
+            <div class="feature-item">
+                <h4>🏪 Gestão de CeSOLs</h4>
+                <p>Cadastro, perfil, visualização, listagem com filtros e relatórios</p>
+            </div>
+            <div class="feature-item">
+                <h4>🏗️ Empreendimentos</h4>
+                <p>Cadastro em 8 seções, rascunhos offline, patrimônio, infraestrutura</p>
+            </div>
+            <div class="feature-item">
+                <h4>👨‍👩‍👧‍👦 Beneficiários</h4>
+                <p>Cadastro detalhado, dados demográficos, comunidades tradicionais</p>
+            </div>
+            <div class="feature-item">
+                <h4>📅 Eventos</h4>
+                <p>Criação, gerenciamento, visualização pública, calendário mensal</p>
+            </div>
+            <div class="feature-item">
+                <h4>📊 Dashboard</h4>
+                <p>KPIs, gráficos interativos, métricas em tempo real</p>
+            </div>
+            <div class="feature-item">
+                <h4>📄 Relatórios</h4>
+                <p>Exportação JSON, CSV, XLSX e PDF com filtros dinâmicos</p>
+            </div>
+            <div class="feature-item">
+                <h4>💾 Rascunhos Offline</h4>
+                <p>Sistema de autosave com Dexie (IndexedDB)</p>
+            </div>
+        </div>
+
+        <div class="api-section">
+            <h3>🔥 Destaques Técnicos</h3>
+            <div class="cards-grid">
+                <div class="card">
+                    <h3>Autenticação Avançada</h3>
+                    <ul>
+                        <li>JWT com refresh automático</li>
+                        <li>Interceptors do Axios</li>
+                        <li>Rotas públicas/privadas</li>
+                        <li>Recuperação de senha por email</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Persistência de Dados</h3>
+                    <ul>
+                        <li>IndexedDB com Dexie</li>
+                        <li>Auto-save de formulários</li>
+                        <li>Sincronização com backend</li>
+                        <li>Modo offline parcial</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Otimizações</h3>
+                    <ul>
+                        <li>Queries otimizadas (select_related)</li>
+                        <li>Paginação automática</li>
+                        <li>Filtros avançados</li>
+                        <li>Cache de resultados</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- API Endpoints -->
+    <section id="api">
+        <h2>🔌 Principais Endpoints da API</h2>
+        <p class="section-subtitle">Documentação completa disponível via Swagger</p>
+
+        <div class="api-section">
+            <h4>🔐 Autenticação</h4>
+            <div class="endpoint">
+                <span class="method post">POST</span>
+                /api/login/ - Login com email e senha
+            </div>
+            <div class="endpoint">
+                <span class="method post">POST</span>
+                /api/token/refresh/ - Renovar access token
+            </div>
+            <div class="endpoint">
+                <span class="method post">POST</span>
+                /api/recuperar-senha/ - Solicitar recuperação
+            </div>
+            <div class="endpoint">
+                <span class="method post">POST</span>
+                /api/redefinir-senha/ - Redefinir senha
+            </div>
+        </div>
+
+        <div class="api-section">
+
+        <h2>💾 Modelagem de Dados</h2>
+        <p class="section-subtitle">Estrutura completa do banco de dados</p>
+
+        <div class="cards-grid">
+            <div class="card">
+                <h3>Usuario (Auth Customizado)</h3>
+                <ul>
+                    <li>email (unique, login)</li>
+                    <li>nome_completo</li>
+                    <li>cpf (unique)</li>
+                    <li>tipo_conta (admin/coordenador/operador)</li>
+                    <li>cesol (ForeignKey)</li>
+                    <li>is_active, is_staff</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Cesol</h3>
+                <ul>
+                    <li>nome (unique)</li>
+                    <li>endereco, telefone, email</li>
+                    <li>coordenador (OneToOne → Usuario)</li>
+                    <li>imagem</li>
+                    <li>data_cadastro</li>
+                    <li>usuarios (reverse: ManyToOne)</li>
+                    <li>empreendimentos (reverse: ManyToOne)</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Empreendimento</h3>
+                <ul>
+                    <li>cesol (ForeignKey)</li>
+                    <li>entrevistador, data_entrevista</li>
+                    <li>nome_tecnico, municipio</li>
+                    <li>cnpj, sem_cnpj</li>
+                    <li>endereco, cep, telefone</li>
+                    <li>email, website_instagram</li>
+                    <li>data_inicio, motivacao_criacao (JSON)</li>
+                    <li>carteira_cesol (ativo/inativo)</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Infraestrutura (OneToOne)</h3>
+                <ul>
+                    <li>empreendimento (OneToOne)</li>
+                    <li>origem_principal</li>
+                    <li>area_atuacao (rural/urbano)</li>
+                    <li>estrutura_fisica</li>
+                    <li>forma_organizacao</li>
+                    <li>resultados_ano_anterior</li>
+                    <li>participa_eventos_economia_solidaria</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Patrimonio (ManyToOne)</h3>
+                <ul>
+                    <li>empreendimento (ForeignKey)</li>
+                    <li>patrimonio, descricao</li>
+                    <li>situacao_atual (ativo/inativo)</li>
+                    <li>data_aquisicao</li>
+                    <li>situacao_patrimonio</li>
+                    <li>foto (FileField)</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>PessoaBeneficiaria (ManyToOne)</h3>
+                <ul>
+                    <li>empreendimento (ForeignKey)</li>
+                    <li>nome, cpf, nome_social</li>
+                    <li>cor_raca, orientacao_sexual</li>
+                    <li>identidade_genero</li>
+                    <li>comunidades_tradicionais (JSON)</li>
+                    <li>data_nascimento</li>
+                    <li>numero_familias</li>
+                    <li>participa_producao_comercializacao</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>DiagnosticoEconomico (OneToOne)</h3>
+                <ul>
+                    <li>empreendimento (OneToOne)</li>
+                    <li>fundo_reserva_manutencao</li>
+                    <li>receita_total_mensal</li>
+                    <li>custo_total_mensal</li>
+                    <li>resultado_obtido</li>
+                    <li>atividades_realizadas (JSON)</li>
+                    <li>origem_materia_prima</li>
+                    <li>espacos_comercializacao (JSON)</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>CreditoFinanciamento (OneToOne)</h3>
+                <ul>
+                    <li>empreendimento (OneToOne)</li>
+                    <li>beneficiado_recurso_publico</li>
+                    <li>beneficiado_recurso_privado</li>
+                    <li>buscou_credito_ultimo_ano</li>
+                    <li>destino_credito</li>
+                    <li>fonte_credito</li>
+                    <li>situacao_pagamento</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>FormacaoAssistencia (OneToOne)</h3>
+                <ul>
+                    <li>empreendimento (OneToOne)</li>
+                    <li>necessidade_ampliar_capacitacao</li>
+                    <li>motivos_capacitacao (JSON)</li>
+                    <li>tipos_assessoria (JSON)</li>
+                    <li>fornecedor_assessoria</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>GestaoParticipacaoSocial (OneToOne)</h3>
+                <ul>
+                    <li>empreendimento (OneToOne)</li>
+                    <li>instancias_coordenacao (JSON)</li>
+                    <li>frequencia_reunioes</li>
+                    <li>participa_foruns</li>
+                    <li>participacao_movimentos_sociais (JSON)</li>
+                    <li>tipo_residuos_gerados (JSON)</li>
+                    <li>destino_residuos</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>InformacoesComplementares (OneToOne)</h3>
+                <ul>
+                    <li>empreendimento (OneToOne)</li>
+                    <li>principais_conquistas (JSON)</li>
+                    <li>principal_desafio</li>
+                    <li>expectativas_cesol</li>
+                    <li>avaliacao_final (JSON)</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Evento</h3>
+                <ul>
+                    <li>nome, descricao</li>
+                    <li>data_inicio, data_fim</li>
+                    <li>localizacao</li>
+                    <li>link_inscricao</li>
+                    <li>visivel_no_app</li>
+                    <li>destaque</li>
+                    <li>imagem</li>
+                    <li>criado_por (ForeignKey → Usuario)</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="code-block">
+# Relacionamentos principais:
+
+Cesol (1) ─── (N) Usuario
+Cesol (1) ─── (N) Empreendimento
+
+Empreendimento (1) ─── (1) Infraestrutura
+Empreendimento (1) ─── (N) Patrimonio
+Empreendimento (1) ─── (N) PessoaBeneficiaria
+Empreendimento (1) ─── (1) DiagnosticoEconomico
+Empreendimento (1) ─── (1) CreditoFinanciamento
+Empreendimento (1) ─── (1) FormacaoAssistencia
+Empreendimento (1) ─── (1) GestaoParticipacaoSocial
+Empreendimento (1) ─── (1) InformacoesComplementares
+
+Usuario (1) ─── (N) Evento [criado_por]
+        </div>
+    </section>
+
+    <!-- Permissões e Segurança -->
+    <section id="seguranca">
+        <h2>🔐 Controle de Acesso e Permissões</h2>
+        <p class="section-subtitle">Sistema robusto de autenticação e autorização</p>
+
+        <div class="cards-grid">
+            <div class="card">
+                <h3>👑 Admin</h3>
+                <ul>
+                    <li>Acesso total ao sistema</li>
+                    <li>Gerenciar todos os CeSOLs</li>
+                    <li>CRUD de usuários</li>
+                    <li>Atribuir grupos e permissões</li>
+                    <li>Visualizar todos os dados</li>
+                    <li>Gerar relatórios globais</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>📋 Coordenador</h3>
+                <ul>
+                    <li>Gerenciar seu CeSOL</li>
+                    <li>Criar operadores do CeSOL</li>
+                    <li>Visualizar empreendimentos</li>
+                    <li>Gerenciar eventos</li>
+                    <li>Gerar relatórios do CeSOL</li>
+                    <li>Acesso ao dashboard</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>⚙️ Operador</h3>
+                <ul>
+                    <li>Cadastrar empreendimentos</li>
+                    <li>Editar empreendimentos</li>
+                    <li>Cadastrar beneficiários</li>
+                    <li>Visualizar dados do CeSOL</li>
+                    <li>Gerar relatórios básicos</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="api-section">
+            <h3>🛡️ Classes de Permissão Customizadas</h3>
+            <div class="code-block">
+# core/permissions.py
+
+class IsAdmin(BasePermission):
+    def has_permission(self, request, view):
+        return request.user.tipo_conta == 'admin'
+
+class IsCoordenador(BasePermission):
+    def has_permission(self, request, view):
+        return request.user.tipo_conta == 'coordenador'
+
+class CanManageEmpreendimentos(BasePermission):
+    def has_permission(self, request, view):
+        return request.user.tipo_conta in ['admin', 'operador']
+
+class CanViewDashboard(BasePermission):
+    def has_permission(self, request, view):
+        return request.user.tipo_conta in ['admin', 'coordenador']
+            </div>
+        </div>
+
+        <div class="api-section">
+            <h3>🔑 Fluxo de Autenticação JWT</h3>
+            <div class="code-block">
+1. Login: POST /api/login/
+   Body: { "email": "...", "password": "..." }
+   Response: { "access": "...", "refresh": "..." }
+
+2. Armazenamento: localStorage.setItem('access', token)
+
+3. Requisições: Header "Authorization: Bearer {access}"
+
+4. Token expirado (401):
+   → POST /api/token/refresh/ com refresh token
+   → Obtém novo access token
+   → Retry da requisição original
+
+5. Refresh token inválido:
+   → Logout automático
+   → Redirect para /login
+            </div>
+        </div>
+    </section>
+
+    <!-- Fluxo de Trabalho -->
+    <section id="fluxo">
+        <h2>🔄 Fluxo de Trabalho e Processos</h2>
+        <p class="section-subtitle">Como o sistema funciona na prática</p>
+
+        <div class="cards-grid">
+            <div class="card">
+                <h3>1️⃣ Cadastro de CeSOL</h3>
+                <ul>
+                    <li>Admin cria novo CeSOL</li>
+                    <li>Define coordenador responsável</li>
+                    <li>Preenche dados de contato</li>
+                    <li>Upload de logo/imagem</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>2️⃣ Criação de Usuários</h3>
+                <ul>
+                    <li>Coordenador cria operadores</li>
+                    <li>Sistema envia email de verificação</li>
+                    <li>Usuário ativa conta pelo link</li>
+                    <li>Primeiro login e setup</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>3️⃣ Cadastro de Empreendimento</h3>
+                <ul>
+                    <li>Operador inicia cadastro</li>
+                    <li>8 seções de formulário</li>
+                    <li>Auto-save em IndexedDB</li>
+                    <li>Validação por etapa</li>
+                    <li>Submissão final para API</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>4️⃣ Gestão de Beneficiários</h3>
+                <ul>
+                    <li>Vinculado ao empreendimento</li>
+                    <li>Dados demográficos completos</li>
+                    <li>Comunidades tradicionais</li>
+                    <li>Upload de foto opcional</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>5️⃣ Geração de Relatórios</h3>
+                <ul>
+                    <li>Seleção de filtros dinâmicos</li>
+                    <li>Escolha de campos</li>
+                    <li>Formato: JSON/CSV/XLSX/PDF</li>
+                    <li>Download imediato</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>6️⃣ Visualização no Dashboard</h3>
+                <ul>
+                    <li>KPIs em tempo real</li>
+                    <li>Gráficos interativos</li>
+                    <li>Filtros por período e CeSOL</li>
+                    <li>Comparativos e tendências</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="api-section">
+            <h3>📝 Cadastro de Empreendimento - 8 Seções</h3>
+            <div class="features-list">
+                <div class="feature-item">
+                    <h4>Seção 1: Identificação</h4>
+                    <p>Dados básicos, CNPJ, endereço, contatos</p>
+                </div>
+                <div class="feature-item">
+                    <h4>Seção 2: Infraestrutura</h4>
+                    <p>Origem, área de atuação, estrutura física</p>
+                </div>
+                <div class="feature-item">
+                    <h4>Seção 3: Patrimônio</h4>
+                    <p>Bens, equipamentos, situação</p>
+                </div>
+                <div class="feature-item">
+                    <h4>Seção 4: Pessoas Beneficiárias</h4>
+                    <p>Cadastro individual de cada beneficiário</p>
+                </div>
+                <div class="feature-item">
+                    <h4>Seção 5: Diagnóstico Econômico</h4>
+                    <p>Receitas, custos, atividades, comercialização</p>
+                </div>
+                <div class="feature-item">
+                    <h4>Seção 6: Crédito e Financiamento</h4>
+                    <p>Recursos públicos/privados, necessidades</p>
+                </div>
+                <div class="feature-item">
+                    <h4>Seção 7: Formação e Assistência</h4>
+                    <p>Capacitação, assessoria técnica</p>
+                </div>
+                <div class="feature-item">
+                    <h4>Seção 8: Gestão e Informações Complementares</h4>
+                    <p>Participação social, conquistas, desafios</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Equipe e Contribuição -->
+    <section id="equipe">
+        <h2>👨‍💻 Equipe e Desenvolvimento</h2>
+        <p class="section-subtitle">Residência em Software 36 - CEPEDI/UEFS</p>
+
+        <div class="cards-grid">
+            <div class="card">
+                <h3>🎓 Sobre o Projeto</h3>
+                <ul>
+                    <li>Residência em Software 36</li>
+                    <li>CEPEDI - Centro de Pesquisa e Desenvolvimento</li>
+                    <li>Parceria com SETRE-BA</li>
+                    <li>Foco em Economia Solidária</li>
+                    <li>Metodologias Ágeis</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>🔀 Fluxo Git</h3>
+                <ul>
+                    <li>Branch develop para desenvolvimento</li>
+                    <li>Pull Requests obrigatórios</li>
+                    <li>Code Review por @ThalesHenriquePaixao ou @SarmentoDelano</li>
+                    <li>Main protegida (somente via PR)</li>
+                    <li>Commits semânticos</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>📚 Documentação</h3>
+                <ul>
+                    <li>README completo</li>
+                    <li>Swagger/OpenAPI</li>
+                    <li>Comentários no código</li>
+                    <li>Guias de setup</li>
+                    <li>Exemplos de uso</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="api-section">
+            <h3>🚀 Como Contribuir</h3>
+            <div class="code-block">
+# 1. Clone o repositório
+git clone git@github.com:restic36/software-gestao-back.git
+git clone [frontend-repo-url]
+
+# 2. Crie ambiente virtual (Backend)
+python -m venv venv
+venv\Scripts\activate
+pip install -r requirements.txt
+
+# 3. Configure variáveis de ambiente
+cp .env.example .env
+# Edite .env com suas configurações
+
+# 4. Rode migrações
+python manage.py migrate
+
+# 5. Inicie servidor backend
+python manage.py runserver
+
+# 6. Instale dependências (Frontend)
+cd frontend
+npm install
+
+# 7. Inicie servidor frontend
+npm start
+
+# 8. Acesse a aplicação
+Frontend: http://localhost:3000
+Backend: http://localhost:8000
+Swagger: http://localhost:8000/api/docs/
+            </div>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <div class="number">🎯</div>
+                <div class="label">Objetivo: Impacto Social</div>
+            </div>
+            <div class="stat-card">
+                <div class="number">🤝</div>
+                <div class="label">Colaboração Contínua</div>
+            </div>
+            <div class="stat-card">
+                <div class="number">📈</div>
+                <div class="label">Em Desenvolvimento</div>
+            </div>
+            <div class="stat-card">
+                <div class="number">💚</div>
+                <div class="label">Open Source</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Roadmap -->
+    <section id="roadmap">
+        <h2>🗺️ Roadmap e Próximos Passos</h2>
+        <p class="section-subtitle">Evolução contínua do sistema</p>
+
+        <div class="cards-grid">
+            <div class="card">
+                <h3>📱 Mobile & PWA</h3>
+                <ul>
+                    <li>Progressive Web App</li>
+                    <li>Instalável no smartphone</li>
+                    <li>Modo offline avançado</li>
+                    <li>Notificações push</li>
+                    <li>App nativo (futuro)</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>🔗 Integrações</h3>
+                <ul>
+                    <li>APIs governamentais (Receita, IBGE)</li>
+                    <li>Sistemas de pagamento</li>
+                    <li>Plataformas de comunicação</li>
+                    <li>Ferramentas de BI</li>
+                    <li>Exportação para SIES</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>📊 Analytics Avançado</h3>
+                <ul>
+                    <li>Dashboard executivo</li>
+                    <li>Indicadores de impacto social</li>
+                    <li>Machine Learning para insights</li>
+                    <li>Previsões e tendências</li>
+                    <li>Comparativos regionais</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>⚡ Performance</h3>
+                <ul>
+                    <li>Server-side rendering (Next.js)</li>
+                    <li>Otimização de queries</li>
+                    <li>CDN para assets</li>
+                    <li>Cache distribuído (Redis)</li>
+                    <li>Lazy loading aprimorado</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>🎨 UX/UI</h3>
+                <ul>
+                    <li>Design system completo</li>
+                    <li>Temas personalizáveis</li>
+                    <li>Acessibilidade WCAG 2.1</li>
+                    <li>Animações e micro-interações</li>
+                    <li>Onboarding interativo</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>🔒 Segurança</h3>
+                <ul>
+                    <li>Auditoria completa</li>
+                    <li>2FA (autenticação de 2 fatores)</li>
+                    <li>Logs de acesso</li>
+                    <li>LGPD compliance</li>
+                    <li>Backup automático</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <h3 style="margin-bottom: 1rem;">Sistema de Gestão CeSOL Digital</h3>
+        <p>Desenvolvido pela Residência em Software 36 - CEPEDI/UEFS</p>
+        <p>Em parceria com SETRE - Secretaria do Trabalho, Emprego, Renda e Esporte da Bahia</p>
+        <p style="margin-top: 2rem; opacity: 0.6;">© 2025 - Todos os direitos reservados</p>
+        <div style="margin-top: 2rem;">
+            <a href="https://github.com/restic36/software-gestao-back" style="color: white; margin: 0 1rem;">📦 Backend Repository</a>
+            <a href="http://localhost:8000/api/docs/" style="color: white; margin: 0 1rem;">📖 API Docs</a>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Hide/show navbar on scroll
+        let lastScroll = 0;
+        const navbar = document.getElementById('navbar');
+        
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            
+            if (currentScroll <= 0) {
+                navbar.classList.remove('hidden');
+                return;
+            }
+            
+            if (currentScroll > lastScroll && currentScroll > 100) {
+                navbar.classList.add('hidden');
+            } else {
+                navbar.classList.remove('hidden');
+            }
+            
+            lastScroll = currentScroll;
+        });
+
+        // Animate on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.card, .feature-item, .stat-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease-out';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html></span>
